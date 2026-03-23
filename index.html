@@ -1,1 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Felix Trip | Agência de Viagens - Sua aventura começa aqui</title>
+    <!-- Meta Tags essenciais para SEO e Google Ads -->
+    <meta name="description" content="Felix Trip - Agência de Viagens em Colombo PR. Pacotes nacionais e internacionais, reservas, hospedagens e roteiros personalizados. CNPJ 64.718.650/0001-50. Viaje com segurança e conforto!">
+    <meta name="keywords" content="agência de viagens, pacotes turísticos, Felix Trip, Colombo PR, reservas de hotel, passagens aéreas, turismo">
+    <meta name="author" content="Felix Trip - Agência de Viagem LTDA">
+    <meta name="geo.region" content="BR-PR">
+    <meta name="geo.placename" content="Colombo">
+    <meta name="robots" content="index, follow">
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header e Navegação */
+        header {
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f3b5c, #1b7f7a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            color: #5b6e8c;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e293b;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #1b7f7a;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Botão CTA para conversão */
+        .btn-primary {
+            background: #1b7f7a;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary:hover {
+            background: #0f5e5a;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #1b7f7a;
+            color: #1b7f7a;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: #1b7f7a10;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(107deg, #eef7f5 0%, #e2f0ef 100%);
+            padding: 70px 0 80px;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #0a2e3a;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 32px;
+        }
+
+        .hero-img {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-img img {
+            max-width: 100%;
+            border-radius: 32px;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+        }
+
+        /* Seções gerais */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #0f3b5c;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #5b6e8c;
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+            font-size: 1.1rem;
+        }
+
+        /* Cards de produtos (pacotes) */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            transition: all 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -8px rgba(0,0,0,0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 24px;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .card-content p {
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #1b7f7a;
+            margin-bottom: 20px;
+        }
+
+        /* Quem Somos */
+        .about-content {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            border-radius: 48px;
+            padding: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+
+        .about-text p {
+            margin-bottom: 16px;
+            color: #334155;
+        }
+
+        .about-img {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-img img {
+            border-radius: 32px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Endereço e Mapa fictício */
+        .address-card {
+            background: #f1f5f9;
+            border-radius: 32px;
+            padding: 36px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .address-card i {
+            font-size: 2.5rem;
+            color: #1b7f7a;
+            margin-bottom: 16px;
+        }
+
+        .address-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        .address-card p {
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .map-placeholder {
+            background: #cbd5e1;
+            border-radius: 24px;
+            padding: 40px;
+            margin-top: 24px;
+            text-align: center;
+            color: #0f3b5c;
+            font-weight: 500;
+        }
+
+        /* Contato e Formulário */
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            background: white;
+            border-radius: 48px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            padding: 40px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 24px;
+        }
+
+        .info-detail {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .info-detail i {
+            font-size: 1.5rem;
+            width: 40px;
+            color: #1b7f7a;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 32px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: #f9f9ff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f2c33;
+            color: #cbd5e6;
+            padding: 48px 0 24px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #cbd5e6;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .footer-col a:hover {
+            color: #7fd1ce;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid #255c63;
+            font-size: 0.8rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+                padding: 24px 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .hero-text h2 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .about-content, .contact-grid {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <h1>Felix Trip</h1>
+                    <p>Agência de Viagens • Turismo com propósito</p>
+                </div>
+                <div class="mobile-menu" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="navList">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#quem-somos">Quem Somos</a></li>
+                    <li><a href="#produtos">Pacotes</a></li>
+                    <li><a href="#endereco">Localização</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero section Home -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <h2>Sua jornada inesquecível começa aqui ✈️</h2>
+                    <p>Na Felix Trip, transformamos sonhos em roteiros personalizados. Pacotes nacionais, internacionais, reservas e muito mais. Viaje com quem entende!</p>
+                    <a href="#produtos" class="btn-primary">Ver Pacotes <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="hero-img">
+                    <img src="https://placehold.co/600x400/DFF0EF/1b7f7a?text=Felix+Trip+Experience" alt="Viagem Felix Trip">
+                </div>
+            </div>
+        </section>
+
+        <!-- Quem Somos -->
+        <section id="quem-somos">
+            <div class="container">
+                <div class="section-title">Quem Somos</div>
+                <div class="section-sub">Conheça a história da Felix Trip, sua parceira de viagens no Paraná</div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Paixão por conectar pessoas ao mundo 🌎</h3>
+                        <p><strong>Felix Trip - Agência de Viagem LTDA</strong> foi fundada em 26 de janeiro de 2026 na cidade de Colombo, Paraná. Somos uma Micro Empresa optante pelo Simples Nacional, comprometida com a excelência e o atendimento humanizado.</p>
+                        <p>Nosso CNPJ: <strong>64.718.650/0001-50</strong> e nossa missão é oferecer experiências autênticas, segurança e as melhores opções em pacotes turísticos, reservas de hotéis, passagens e roteiros sob medida.</p>
+                        <p>Com <strong>Andressa Medrado Felix</strong> como sócia-administradora, trabalhamos para que cada cliente se sinta único. Atuamos com responsabilidade, ética e amor pelo turismo.</p>
+                        <a href="#contato" class="btn-secondary">Fale conosco</a>
+                    </div>
+                    <div class="about-img">
+                        <img src="https://placehold.co/400x400/FFFFFF/1b7f7a?text=Equipe+Felix+Trip" alt="Equipe Felix Trip">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos / Pacotes de Viagem -->
+        <section id="produtos" style="background: #fefefe;">
+            <div class="container">
+                <div class="section-title">Nossos Pacotes Imperdíveis</div>
+                <div class="section-sub">Escolha o destino dos seus sonhos e viaje com as melhores condições</div>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <img src="https://placehold.co/600x400/FFD966/2c3e50?text=Fernando+de+Noronha" alt="Pacote Noronha">
+                        <div class="card-content">
+                            <h3>Fernando de Noronha</h3>
+                            <p>Pacote completo 7 noites com hospedagem, passeios de barco e taxas de preservação ambiental.</p>
+                            <div class="price">R$ 3.299 <span style="font-size: 0.9rem;">/pessoa</span></div>
+                            <a href="#contato" class="btn-primary" style="width:100%; text-align:center;">Reservar agora</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://placehold.co/600x400/9EC8D9/1e2f3a?text=Gramado+RS" alt="Gramado">
+                        <div class="card-content">
+                            <h3>Gramado & Canela</h3>
+                            <p>6 dias românticos com ingressos para atrações, city tour e café colonial. Natal Luz incluso.</p>
+                            <div class="price">R$ 1.899 <span style="font-size: 0.9rem;">/pessoa</span></div>
+                            <a href="#contato" class="btn-primary" style="width:100%; text-align:center;">Quero viajar</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://placehold.co/600x400/EFB0B0/2c3e50?text=Porto+Seguro" alt="Porto Seguro">
+                        <div class="card-content">
+                            <h3>Porto Seguro</h3>
+                            <p>5 diárias com translado, passeio de buggy e noite típica. Praias e axé garantido!</p>
+                            <div class="price">R$ 1.499 <span style="font-size: 0.9rem;">/pessoa</span></div>
+                            <a href="#contato" class="btn-primary" style="width:100%; text-align:center;">Garantir vaga</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://placehold.co/600x400/B2D8D8/1b5e5a?text=Internacional+Lisboa" alt="Lisboa">
+                        <div class="card-content">
+                            <h3>Lisboa & Porto</h3>
+                            <p>Pacote internacional 10 dias com passagens aéreas, hotéis boutique e city cards.</p>
+                            <div class="price">R$ 5.990 <span style="font-size: 0.9rem;">/pessoa</span></div>
+                            <a href="#contato" class="btn-primary" style="width:100%; text-align:center;">Explorar Europa</a>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 48px;">
+                    <p style="font-size: 1rem;">✨ Serviços de reservas e outros serviços turísticos (CNAE 79.90-2-00) ✨</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Endereço e Localização -->
+        <section id="endereco" style="background: #fafcfb;">
+            <div class="container">
+                <div class="section-title">Onde Estamos</div>
+                <div class="address-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Matriz Felix Trip</h3>
+                    <p><strong>Rua Vergínia Betinardi Dalprá, 99 - Casa 06, Cond. Residencial Oliboni II</strong></p>
+                    <p>Bairro São Gabriel - Colombo, Paraná</p>
+                    <p>CEP: 83406-052</p>
+                    <p><i class="fas fa-phone-alt"></i> (41) 3322-3743</p>
+                    <p><i class="fas fa-envelope"></i> processo3@contabilidadelink.com.br</p>
+                    <div class="map-placeholder">
+                        <i class="fas fa-map"></i> 📍 Próximo ao centro de Colombo – fácil acesso. 
+                        <a href="https://www.google.com/maps/search/Rua+Vergínia+Betinardi+Dalprá,+99,+Colombo+PR" target="_blank" style="color:#1b7f7a; display:inline-block; margin-top:8px;">Ver no Google Maps →</a>
+                    </div>
+                </div>
+                <div style="margin-top: 32px; text-align: center; font-size: 0.9rem; color: #475569;">
+                    <p><strong>Dados Fiscais:</strong> CNPJ: 64.718.650/0001-50 | Razão Social: Felix Trip - Agencia de Viagem LTDA | Situação: Ativa | ME, Simples Nacional</p>
+                    <p>Capital Social R$ 10.000,00 | Data de Abertura: 26/01/2026 | Sócia-Administradora: Andressa Medrado Felix</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato + Formulário (Lead para Google Ads) -->
+        <section id="contato">
+            <div class="container">
+                <div class="section-title">Fale com a Felix Trip</div>
+                <div class="section-sub">Pronto para embarcar? Solicite um orçamento sem compromisso!</div>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Central de Atendimento</h3>
+                        <div class="info-detail">
+                            <i class="fas fa-phone-alt"></i>
+                            <div><strong>Telefone</strong><br>(41) 3322-3743</div>
+                        </div>
+                        <div class="info-detail">
+                            <i class="fab fa-whatsapp"></i>
+                            <div><strong>WhatsApp</strong><br>(41) 3322-3743</div>
+                        </div>
+                        <div class="info-detail">
+                            <i class="fas fa-envelope"></i>
+                            <div><strong>E-mail oficial</strong><br>processo3@contabilidadelink.com.br</div>
+                        </div>
+                        <div class="info-detail">
+                            <i class="fas fa-clock"></i>
+                            <div><strong>Horário de atendimento</strong><br>Segunda a Sexta: 9h às 18h | Sábado: 9h às 13h</div>
+                        </div>
+                        <p style="margin-top: 16px;">*Para correspondência utilize o mesmo endereço: <br> Rua Vergínia Betinardi Dalprá 99 Casa 06, São Gabriel, Colombo/PR, 83406-052</p>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Solicite sua viagem dos sonhos</h3>
+                        <form action="#" method="post" id="formContato">
+                            <div class="form-group">
+                                <input type="text" placeholder="Seu nome completo" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" placeholder="Seu melhor e-mail" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" placeholder="WhatsApp / Telefone (DDD)" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea placeholder="Conte-nos qual destino ou pacote você deseja, quantidade de pessoas e datas previstas..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%;">Enviar mensagem <i class="fas fa-paper-plane"></i></button>
+                            <p style="font-size: 0.7rem; margin-top: 12px;">Responderemos em até 2h úteis. Seus dados estão seguros.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Felix Trip</h4>
+                    <p>Agência de viagens especializada em roteiros personalizados.</p>
+                    <p>CNPJ: 64.718.650/0001-50</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <a href="#home">Início</a>
+                    <a href="#quem-somos">Quem Somos</a>
+                    <a href="#produtos">Pacotes</a>
+                    <a href="#contato">Contato</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-phone"></i> (41) 3322-3743</p>
+                    <p><i class="fas fa-envelope"></i> processo3@contabilidadelink.com.br</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Colombo - PR, CEP 83406-052</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Funcionamento</h4>
+                    <p>Seg-Sex: 09h - 18h</p>
+                    <p>Sábado: 09h - 13h</p>
+                    <p>Atendimento online e presencial</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 Felix Trip - Agência de Viagem LTDA | Todos os direitos reservados | Desenvolvido para oferecer a melhor experiência em turismo.</p>
+                <p style="margin-top: 8px;">📢 Anuncie conosco no Google Ads — Viaje com segurança e credibilidade!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navList = document.getElementById('navList');
+        mobileBtn.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+        // Fechar menu ao clicar em link (opcional)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('active');
+            });
+        });
+        // Simples submit para formulário - apenas alert para demonstrar captura de lead (para google ads)
+        const form = document.getElementById('formContato');
+        if(form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert("✈️ Obrigado por entrar em contato com a Felix Trip! Em breve nossa equipe retornará com uma proposta incrível para sua viagem.");
+                form.reset();
+            });
+        }
+    </script>
+</body>
+</html>
